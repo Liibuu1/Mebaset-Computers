@@ -1,0 +1,6 @@
+{
+  "name": "Mebaset Computers",
+  "description": "3D interactive electronics showroom, printer & accessories catalog, and hardware repair hub at Bale-Robe Market Center (Gebeya Maikel), Bale Robe, Ethiopia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

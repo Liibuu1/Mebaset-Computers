@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "ProductOverride": {
+      "title": "Product Override",
+      "description": "Admin-managed product price, availability, or custom product entry for Mebaset Computers.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["computers", "printers", "bags", "stands-hubs", "storage-network", "services"]
+        },
+        "priceEtb": {
+          "type": "number",
+          "description": "Unit price in Ethiopian Birr (ETB)."
+        },
+        "availability": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "inStock": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "category", "priceEtb", "availability", "inStock", "updatedAt"]
+    },
+    "Order": {
+      "title": "Customer Order",
+      "description": "Online customer purchase or quote order with selected Ethiopian payment method.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "deliveryMethod": {
+          "type": "string",
+          "enum": ["pickup", "delivery"]
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["telebirr", "cbe_birr", "bank_transfer", "cash_on_delivery"]
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "hasPaymentScreenshot": {
+          "type": "boolean",
+          "description": "True when a customer has uploaded a payment receipt screenshot in the /receipt subcollection."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 2000
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "subtotalEtb": {
+          "type": "number"
+        },
+        "deliveryFeeEtb": {
+          "type": "number"
+        },
+        "totalEtb": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_payment", "confirmed", "preparing", "ready", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderCode",
+        "customerUid",
+        "customerEmail",
+        "customerName",
+        "customerPhone",
+        "deliveryMethod",
+        "paymentMethod",
+        "itemsSummary",
+        "itemCount",
+        "subtotalEtb",
+        "deliveryFeeEtb",
+        "totalEtb",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "Store Payment Settings",
+      "description": "Payment account details and delivery settings managed by store admins.",
+      "type": "object",
+      "properties": {
+        "telebirrNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "telebirrName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "cbeAccount": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "cbeName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "bankDetails": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "deliveryFeeEtb": {
+          "type": "number"
+        },
+        "telegramUsername": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "telebirrNumber",
+        "telebirrName",
+        "cbeAccount",
+        "cbeName",
+        "bankDetails",
+        "deliveryFeeEtb",
+        "telegramUsername",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "Admin Registry Entry",
+      "description": "Trusted UID entry granting admin dashboard access.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "addedAt"]
+    },
+    "ProductReview": {
+      "title": "Product Review",
+      "description": "Public customer review and 1-5 star rating for a catalog product, with server-verified purchase badge support and zero private PII.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number",
+          "description": "Integer star rating between 1 and 5."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True when backed by a confirmed customer order or verified by a store admin."
+        },
+        "verifiedOrderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "productName",
+        "authorUid",
+        "authorName",
+        "rating",
+        "comment",
+        "verified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderReceipt": {
+      "title": "Order Payment Screenshot",
+      "description": "Compressed Telebirr, CBE Birr, or bank transfer receipt screenshot isolated in an order subcollection for owner and admin review.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/webp", "image/png"]
+        },
+        "imageData": {
+          "type": "string",
+          "maxLength": 600000,
+          "pattern": "^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sizeBytes": {
+          "type": "number",
+          "description": "Compressed image byte length (<= 450000 bytes)."
+        },
+        "uploadedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "customerUid",
+        "mimeType",
+        "imageData",
+        "sizeBytes",
+        "uploadedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/ProductOverride"
+      },
+      "description": "Publicly readable admin-managed product price overrides and custom catalog items."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Customer online orders with private PII isolated strictly to the order owner and verified admins."
+    },
+    "/orders/{orderId}/receipt/{receiptId}": {
+      "schema": {
+        "$ref": "#/entities/OrderReceipt"
+      },
+      "description": "Single compressed payment screenshot document (receiptId: main) accessible strictly to the order owner and verified admins."
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/StoreSettings"
+      },
+      "description": "Store payment methods and delivery fee settings (document ID: store)."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Trusted list of admin user IDs."
+    },
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/ProductReview"
+      },
+      "description": "Public customer reviews and star ratings keyed by {productId}__{authorUid} with verified purchase validation and no PII."
+    }
+  }
+}
